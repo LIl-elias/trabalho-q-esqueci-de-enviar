@@ -1,0 +1,95 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package javaapplication10;
+
+import javax.swing.JOptionPane;
+
+/**
+ *
+ * @author elias_oliveira151
+ */
+public class JavaApplication10 {
+
+    public static void main(String[] args) {
+
+        String cliente;
+        int opcao;
+        double preco;
+        double total = 0;
+
+        // 1 - Solicita o nome do cliente
+        cliente = JOptionPane.showInputDialog("Digite o nome do cliente:");
+
+        // 2 - Repetição para escolher 3 produtos
+        for (int i = 1; i <= 3; i++) {
+
+            // Exibe o cardápio
+            String menu = """
+                    LANCHONETE
+                    
+                    Escolha o produto %d:
+                    
+                    1 - Hambúrguer - R$ 20,00
+                    2 - Pizza - R$ 30,00
+                    3 - Cachorro-quente - R$ 15,00
+                    4 - Refrigerante - R$ 8,00
+                    """.formatted(i);
+
+            // Recebe a escolha e converte para inteiro
+            opcao = Integer.parseInt(
+                    JOptionPane.showInputDialog(menu)
+            );
+
+            // Define o preço utilizando switch case
+            switch (opcao) {
+
+                case 1:
+                    preco = 20.00;
+                    break;
+
+                case 2:
+                    preco = 30.00;
+                    break;
+
+                case 3:
+                    preco = 15.00;
+                    break;
+
+                case 4:
+                    preco = 8.00;
+                    break;
+
+                default:
+                    preco = 0;
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Opção inválida!"
+                    );
+                    break;
+            }
+
+            // Variável acumuladora
+            total = total + preco;
+        }
+
+        // Verifica o valor total da compra
+        String mensagem;
+
+        if (total >= 60.00) {
+            mensagem = "VOCÊ GANHOU UM DESCONTO ESPECIAL!";
+        } else {
+            mensagem = "COMPRA REALIZADA COM SUCESSO!";
+        }
+
+        // Exibe o resultado final
+        JOptionPane.showMessageDialog(
+                null,
+                "Cliente: " + cliente +
+                "\n\nValor total da compra: R$ " +
+                String.format("%.2f", total) +
+                "\n\n" + mensagem
+        );
+    }
+}
